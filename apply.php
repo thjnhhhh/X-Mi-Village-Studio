@@ -2,6 +2,14 @@
 require_once __DIR__ . '/settings.php';
 
 $currentPage = 'apply.php';
+
+// Get the job reference from the URL
+$jobReference = $_GET['job'] ?? '';
+
+// Validate the job reference format
+if (!preg_match('/^[A-Za-z0-9]{5}$/', $jobReference)) {
+    $jobReference = '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -33,13 +41,14 @@ $currentPage = 'apply.php';
                 <div class="form-card">
                     <label for="job-reference">Job reference number *</label>
                     <input type="text"
-                           id="job-reference"
-                           name="job_reference"
-                           placeholder="e.g. FE001"
-                           pattern="[A-Za-z0-9]{5}"
-                           title="Enter exactly five letters or numbers."
-                           maxlength="5"
-                           required>
+                        id="job-reference"
+                        name="job_reference"
+                        value="<?= htmlspecialchars($jobReference, ENT_QUOTES, 'UTF-8') ?>"
+                        placeholder="e.g. FE001"
+                        pattern="[A-Za-z0-9]{5}"
+                        title="Enter exactly five letters or numbers."
+                        maxlength="5"
+                        required>
                 </div>
 
                 <div class="form-card">
