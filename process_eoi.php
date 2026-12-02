@@ -70,9 +70,7 @@ if (!is_array($skills) || count($skills) !== count(array_filter($skills, 'is_str
 } elseif (array_diff($skills, $allowedSkills) !== []) {
     $errors[] = 'Select skills from the options on the form.';
 }
-if (array_diff($skills, $allowedSkills) !== []) {
-    $errors[] = 'Select skills from the options on the form.';
-}
+
 $application['skills'] = implode(', ', array_unique($skills));
 
 $otherSkills = $_POST['other_skills'] ?? '';
@@ -141,6 +139,7 @@ $currentPage = 'apply.php';
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <?php require __DIR__ . '/includes/header.php'; ?>
     <main id="main-content" class="content">
         <section class="home-section">
@@ -149,6 +148,7 @@ $currentPage = 'apply.php';
                 <p>Your EOI number is <strong><?= htmlspecialchars($eoiNumber, ENT_QUOTES, 'UTF-8') ?></strong>.</p>
             <?php else: ?>
                 <h2>Application could not be submitted</h2>
+                <p role="alert">Please fix the following and submit the form again:</p>
                 <ul>
                     <?php foreach ($errors as $error): ?>
                         <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>

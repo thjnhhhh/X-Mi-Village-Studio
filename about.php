@@ -2,6 +2,28 @@
 require_once __DIR__ . '/settings.php';
 
 $currentPage = 'about.php';
+
+$config = getDatabaseConfig();
+$conn = new mysqli(
+    $config['host'],
+    $config['username'],
+    $config['password'],
+    $config['database'],
+    (int) $config['port']
+);
+$conn->set_charset($config['charset']);
+
+$members = $conn->query('SELECT * FROM members ORDER BY id')->fetch_all(MYSQLI_ASSOC);
+
+$contributions = [];
+foreach ($conn->query('SELECT member_id, part, description FROM contributions') as $row) {
+    $contributions[$row['member_id']][$row['part']] = $row['description'];
+}
+
+$quotes = [];
+foreach ($conn->query('SELECT member_id, lang, quote FROM quotes') as $row) {
+    $quotes[$row['member_id']][$row['lang']] = $row['quote'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,45 +60,18 @@ $currentPage = 'about.php';
             <h2>Member Contributions &amp; Quotes</h2>
 
             <dl class="member-list">
+                <?php foreach ($members as $m): ?>
                 <dt>
-                    Huỳnh Đỗ Trí Vĩ
-                    <span class="member-id">ID: 106679202</span>
+                    <?php echo htmlspecialchars($m['full_name']); ?>
+                    <span class="member-id">ID: <?php echo htmlspecialchars($m['student_id']); ?></span>
                 </dt>
                 <dd>
-                    <p><strong>Primary Contribution:</strong> Developed about.html, structured group information and integrated project sections.</p>
-                    <p><strong>Quote (Vietnamese):</strong> "Hành trình ngàn dặm bắt đầu bằng một bước chân."</p>
-                    <p><strong>English Translation:</strong> "A journey of a thousand miles begins with a single step."</p>
+                    <p><strong>Part 1 Contribution:</strong> <?php echo htmlspecialchars($contributions[$m['id']][1] ?? ''); ?></p>
+                    <p><strong>Part 2 Contribution:</strong> <?php echo htmlspecialchars($contributions[$m['id']][2] ?? ''); ?></p>
+                    <p><strong>Quote (Vietnamese):</strong> "<?php echo htmlspecialchars($quotes[$m['id']]['vi'] ?? ''); ?>"</p>
+                    <p><strong>English Translation:</strong> "<?php echo htmlspecialchars($quotes[$m['id']]['en'] ?? ''); ?>"</p>
                 </dd>
-
-                <dt>
-                    Nguyễn Khang Thịnh
-                    <span class="member-id">ID: 106678034</span>
-                </dt>
-                <dd>
-                    <p><strong>Primary Contribution:</strong> Designed index.html and structured the landing page layout.</p>
-                    <p><strong>Quote (Vietnamese):</strong> "Mến thì đến"</p>
-                    <p><strong>English Translation:</strong> "If we vibe, we vibe"</p>
-                </dd>
-
-                <dt>
-                    Ngô Gia Phú Thịnh
-                    <span class="member-id">ID: 106231246</span>
-                </dt>
-                <dd>
-                    <p><strong>Primary Contribution:</strong> Developed jobs.html and authored detailed job descriptions.</p>
-                    <p><strong>Quote (Vietnamese):</strong> "Kiến thức là chìa khóa mở ra cánh cửa tương lai."</p>
-                    <p><strong>English Translation:</strong> "Knowledge is the key to unlocking the future."</p>
-                </dd>
-
-                <dt>
-                    Lý Bá Huy
-                    <span class="member-id">ID: 106680000</span>
-                </dt>
-                <dd>
-                    <p><strong>Primary Contribution:</strong> Developed apply.html and configured form validation rules.</p>
-                    <p><strong>Quote (Vietnamese):</strong> "Đừng đợi cơ hội đến, hãy tự tạo ra nó."</p>
-                    <p><strong>English Translation:</strong> "Don't wait for opportunity. Create it."</p>
-                </dd>
+                <?php endforeach; ?>
             </dl>
         </section>
 
@@ -106,30 +101,14 @@ $currentPage = 'about.php';
                         </tr>
                     </thead>
                     <tbody>
+                        <?php foreach ($members as $m): ?>
                         <tr>
-                            <td>Huỳnh Đỗ Trí Vĩ</td>
-                            <td>AI Engineer</td>
-                            <td>Iced Coffee</td>
-                            <td>Ho Chi Minh City</td>
+                            <td><?php echo htmlspecialchars($m['full_name']); ?></td>
+                            <td><?php echo htmlspecialchars($m['dream_job']); ?></td>
+                            <td><?php echo htmlspecialchars($m['coding_snack']); ?></td>
+                            <td><?php echo htmlspecialchars($m['hometown']); ?></td>
                         </tr>
-                        <tr>
-                            <td>Nguyễn Khang Thịnh</td>
-                            <td>Sleeper</td>
-                            <td>Tea</td>
-                            <td>Ho Chi Minh City</td>
-                        </tr>
-                        <tr>
-                            <td>Ngô Gia Phú Thịnh</td>
-                            <td>Security Engineer</td>
-                            <td>Matcha Cookies</td>
-                            <td>Ho Chi Minh City</td>
-                        </tr>
-                        <tr>
-                            <td>Lý Bá Huy</td>
-                            <td>Web Developer</td>
-                            <td>Pepsi</td>
-                            <td>Ho Chi Minh City</td>
-                        </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
