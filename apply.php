@@ -2,6 +2,10 @@
 require_once __DIR__ . '/settings.php';
 
 $currentPage = 'apply.php';
+$jobParam = $_GET['job'] ?? '';
+$prefilledJob = (is_string($jobParam) && preg_match('/\A[A-Za-z0-9]{5}\z/', $jobParam) === 1)
+    ? $jobParam
+    : '';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -39,6 +43,7 @@ $currentPage = 'apply.php';
                            pattern="[A-Za-z0-9]{5}"
                            title="Enter exactly five letters or numbers."
                            maxlength="5"
+                           value="<?= htmlspecialchars($prefilledJob, ENT_QUOTES, 'UTF-8') ?>"
                            required>
                 </div>
 
@@ -115,7 +120,6 @@ $currentPage = 'apply.php';
                            maxlength="40"
                            autocomplete="street-address"
                            placeholder="Max 40 characters"
-                           pattern="{1-40}"
                            required>
                 </div>
 
@@ -127,7 +131,6 @@ $currentPage = 'apply.php';
                            maxlength="40"
                            autocomplete="address-level2"
                            placeholder="Max 40 characters"
-                           pattern="{1-40}"
                            required>
                 </div>
 
@@ -185,35 +188,35 @@ $currentPage = 'apply.php';
 
                 <div class="form-card">
                     <fieldset class="choice-group">
-                        <legend>Skills</legend>
+                        <legend>Skills * (select at least one)</legend>
 
                         <div class="choice-item">
                             <input type="checkbox" id="skill-web"
-                                   name="skills[]" value="Web Design" required>
+                                   name="skills[]" value="Web Design">
                             <label for="skill-web">Web Design</label>
                         </div>
 
                         <div class="choice-item">
                             <input type="checkbox" id="skill-branding"
-                                   name="skills[]" value="Branding" required>
+                                   name="skills[]" value="Branding">
                             <label for="skill-branding">Branding</label>
                         </div>
 
                         <div class="choice-item">
                             <input type="checkbox" id="skill-content"
-                                   name="skills[]" value="Digital Content Services" required>
+                                   name="skills[]" value="Digital Content Services">
                             <label for="skill-content">Digital Content Services</label>
                         </div>
 
                         <div class="choice-item">
                             <input type="checkbox" id="skill-frontend"
-                                   name="skills[]" value="Front-End Development" required>
+                                   name="skills[]" value="Front-End Development">
                             <label for="skill-frontend">Front-End Development</label>
                         </div>
 
                         <div class="choice-item">
                             <input type="checkbox" id="skill-design"
-                                   name="skills[]" value="UI/UX Design" required>
+                                   name="skills[]" value="UI/UX Design">
                             <label for="skill-design">UI/UX Design</label>
                         </div>
                     </fieldset>

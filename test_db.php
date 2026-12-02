@@ -10,14 +10,14 @@ try {
     echo '<h2>MySQL Connection Successful!</h2>';
     echo '<p>Database: ' . htmlspecialchars(DB_NAME, ENT_QUOTES, 'UTF-8') . '</p>';
 
-    foreach (['eoi', 'jobs', 'about'] as $table) {
+    foreach (['eoi', 'jobs', 'members', 'contributions', 'quotes'] as $table) {
         $stmt = $connection->prepare("SHOW TABLES LIKE ?");
         $stmt->execute([$table]);
         if (!$stmt->fetch()) {
             throw new RuntimeException("Missing table: {$table}");
         }
     }
-    echo '<p>Tables check: OK (eoi, jobs, about)</p>';
+    echo '<p>Tables check: OK (eoi, jobs, members, contributions, quotes)</p>';
 
     // Create
     $stmt = $connection->prepare("INSERT INTO eoi (

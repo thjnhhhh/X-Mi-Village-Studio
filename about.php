@@ -13,8 +13,17 @@ $conn = new mysqli(
 );
 $conn->set_charset($config['charset']);
 
-$result = $conn->query('SELECT * FROM about ORDER BY id');
-$members = $result->fetch_all(MYSQLI_ASSOC);
+$members = $conn->query('SELECT * FROM members ORDER BY id')->fetch_all(MYSQLI_ASSOC);
+
+$contributions = [];
+foreach ($conn->query('SELECT member_id, part, description FROM contributions') as $row) {
+    $contributions[$row['member_id']][$row['part']] = $row['description'];
+}
+
+$quotes = [];
+foreach ($conn->query('SELECT member_id, lang, quote FROM quotes') as $row) {
+    $quotes[$row['member_id']][$row['lang']] = $row['quote'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -57,10 +66,10 @@ $members = $result->fetch_all(MYSQLI_ASSOC);
                     <span class="member-id">ID: <?php echo htmlspecialchars($m['student_id']); ?></span>
                 </dt>
                 <dd>
-                    <p><strong>Part 1 Contribution:</strong> <?php echo htmlspecialchars($m['part1_contribution']); ?></p>
-                    <p><strong>Part 2 Contribution:</strong> <?php echo htmlspecialchars($m['part2_contribution']); ?></p>
-                    <p><strong>Quote (Vietnamese):</strong> "<?php echo htmlspecialchars($m['quote_vi']); ?>"</p>
-                    <p><strong>English Translation:</strong> "<?php echo htmlspecialchars($m['quote_en']); ?>"</p>
+                    <p><strong>Part 1 Contribution:</strong> <?php echo htmlspecialchars($contributions[$m['id']][1] ?? ''); ?></p>
+                    <p><strong>Part 2 Contribution:</strong> <?php echo htmlspecialchars($contributions[$m['id']][2] ?? ''); ?></p>
+                    <p><strong>Quote (Vietnamese):</strong> "<?php echo htmlspecialchars($quotes[$m['id']]['vi'] ?? ''); ?>"</p>
+                    <p><strong>English Translation:</strong> "<?php echo htmlspecialchars($quotes[$m['id']]['en'] ?? ''); ?>"</p>
                 </dd>
                 <?php endforeach; ?>
             </dl>
